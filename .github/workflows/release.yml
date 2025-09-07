@@ -4,11 +4,10 @@ name: Release
 on:
   push:
     branches:
-      - main # リリースを行うブランチ
+      - staging
 
-# ここにpermissionsセクションを追加
 permissions:
-  contents: write # リポジトリへの書き込みを許可する      
+  contents: write
 
 jobs:
   release:
@@ -17,13 +16,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
+          fetch-depth: 0
           persist-credentials: false
 
       - name: Setup Node.js
-        uses: actions/checkout@v4
+        uses: actions/setup-node@v4
         with:
-          fetch-depth: 0 # semantic-releaseは履歴全体を必要とするため、これを設定する
-          persist-credentials: false
+          node-version: '20'
 
       - name: Install dependencies
         run: npm ci
